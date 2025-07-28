@@ -8,13 +8,11 @@
         });
 
         document.addEventListener('click', (e) => {
-            // Only close if the menu is open and the click is outside
             if (!sidebar.classList.contains('-translate-x-full') && window.innerWidth < 768 && !sidebar.contains(e.target) && e.target !== mobileMenuBtn) {
                  sidebar.classList.add('-translate-x-full');
             }
         });
         
-        // Add click listener to nav links to close the mobile menu on navigation
         const navLinks = sidebar.querySelectorAll('a');
         navLinks.forEach(link => {
             link.addEventListener('click', () => {
@@ -38,4 +36,76 @@
 
         sections.forEach(section => {
             observer.observe(section);
+        });
+
+        // JavaScript for interactive skills
+        const skillCards = document.querySelectorAll('.skill-card');
+
+        skillCards.forEach(card => {
+            const imageContainer = card.querySelector('.skill-image-container');
+
+            card.addEventListener('mouseenter', () => {
+                if (!card.classList.contains('is-pinned')) {
+                    imageContainer.classList.add('image-visible');
+                }
+            });
+
+            card.addEventListener('mouseleave', () => {
+                if (!card.classList.contains('is-pinned')) {
+                    imageContainer.classList.remove('image-visible');
+                }
+            });
+
+            card.addEventListener('click', () => {
+                card.classList.toggle('is-pinned');
+                if (card.classList.contains('is-pinned')) {
+                    imageContainer.classList.add('image-visible');
+                } else if (!card.matches(':hover')) {
+                     imageContainer.classList.remove('image-visible');
+                }
+            });
+        });
+
+        // JavaScript for new project scroller
+        const scroller = document.getElementById('project-scroller');
+        const prevBtn = document.getElementById('project-scroller-prev');
+        const nextBtn = document.getElementById('project-scroller-next');
+
+        nextBtn.addEventListener('click', () => {
+            const cardWidth = scroller.querySelector('.project-card').clientWidth;
+            scroller.scrollBy({ left: cardWidth, behavior: 'smooth' });
+        });
+
+        prevBtn.addEventListener('click', () => {
+            const cardWidth = scroller.querySelector('.project-card').clientWidth;
+            scroller.scrollBy({ left: -cardWidth, behavior: 'smooth' });
+        });
+
+        // JavaScript for Project Detail Modal
+        const projectLinks = document.querySelectorAll('.project-link');
+        const modal = document.getElementById('project-detail-modal');
+        const modalImg = document.getElementById('modal-img');
+        const modalTitle = document.getElementById('modal-title');
+        const modalDescription = document.getElementById('modal-description');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+
+        projectLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                modalImg.src = link.dataset.img;
+                modalTitle.textContent = link.dataset.title;
+                modalDescription.textContent = link.dataset.description;
+                modal.classList.remove('hidden');
+            });
+        });
+
+        function closeModal() {
+            modal.classList.add('hidden');
+        }
+
+        closeModalBtn.addEventListener('click', closeModal);
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeModal();
+            }
         });
