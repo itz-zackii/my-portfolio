@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Esakkimuthu - Graphic Designer</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Poppins:wght@400;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-dark: #000000;
+            --text-light: #e0e0e0;
+            --text-muted: #a0a0b0;
+            --accent-orange: #F97316;
+            --accent-orange-rgb: 249, 115, 22;
+            --border-color: rgba(249, 115, 22, 0.2);
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .font-inter {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .font-poppins {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Glassmorphism Style */
+        .glassmorphism {
+            background: rgba(18, 18, 18, 0.5);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--border-color);
+            border-radius: 1rem;
+        }
+
+        /* Animated Background */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -2;
+            overflow: hidden;
+        }
+
+        .animated-bg span {
+            position: absolute;
+            display: block;
+            list-style: none;
+            width: 20px;
+            height: 20px;
+            background: rgba(var(--accent-orange-rgb), 0.1);
+            animation: animate-bg 25s linear infinite;
+            bottom: -150px;
+        }
+
+        .animated-bg span:nth-child(1) {
+            left: 25%;
+            width: 80px;
+            height: 80px;
+            animation-delay: 0s;
+            border-radius: 50%;
+        }
+
+        .animated-bg span:nth-child(2) {
+            left: 10%;
+            width: 20px;
+            height: 20px;
+            animation-delay: 2s;
+            animation-duration: 12s;
+        }
+
+        .animated-bg span:nth-child(3) {
+            left: 70%;
+            width: 20px;
+            height: 20px;
+            animation-delay: 4s;
+        }
+
+        .animated-bg span:nth-child(4) {
+            left: 40%;
+            width: 60px;
+            height: 60px;
+            animation-delay: 0s;
+            animation-duration: 18s;
+            border-radius: 10px;
+        }
+
+        .animated-bg span:nth-child(5) {
+            left: 65%;
+            width: 20px;
+            height: 20px;
+            animation-delay: 0s;
+        }
+
+        .animated-bg span:nth-child(6) {
+            left: 75%;
+            width: 110px;
+            height: 110px;
+            animation-delay: 3s;
+            border-radius: 50%;
+        }
+
+        @keyframes animate-bg {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-120vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Glowing Hover Effect */
+        .glow-hover {
+            transition: box-shadow 0.3s ease-in-out, transform 0.3s ease-in-out, border-color 0.3s ease-in-out;
+        }
+
+        .glow-hover:hover {
+            transform: translateY(-5px);
+            border-color: rgba(var(--accent-orange-rgb), 0.6);
+            box-shadow: 0 0 25px 5px rgba(var(--accent-orange-rgb), 0.2);
+        }
+
+        /* --- Styles for Vertical Sidebar --- */
+        .nav-link {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+            transition: all 0.3s;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            background-color: rgba(var(--accent-orange-rgb), 0.15);
+        }
+
+        .nav-text {
+            width: 0;
+            opacity: 0;
+            white-space: nowrap;
+            transition: width 0.3s ease-in-out, opacity 0.2s ease-in-out;
+            margin-left: 0;
+        }
+
+        .nav-link:hover .nav-text {
+            width: 100px;
+            opacity: 1;
+            margin-left: 0.75rem;
+        }
+
+        /* Scroll Animations */
+        .reveal-section {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 1s ease-out, transform 1s ease-out;
+        }
+
+        .reveal-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Experience Timeline */
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -30px;
+            top: 0;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--bg-dark);
+            border: 4px solid var(--accent-orange);
+        }
+
+        /* --- Styles for Interactive Skills Section --- */
+        .skill-card {
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            height: 300px;
+        }
+
+        .skill-content {
+            position: relative;
+            z-index: 2;
+            transition: all 0.4s ease;
+        }
+
+        .skill-image-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.4s ease-in-out;
+            z-index: 1;
+        }
+
+        .skill-image-container.image-visible {
+            opacity: 1;
+        }
+
+        .skill-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .skill-image-container::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.2));
+            z-index: 1;
+        }
+
+        .skill-card.is-pinned .skill-content h3,
+        .skill-card:hover .skill-content h3 {
+            color: white;
+        }
+
+        .skill-card.is-pinned .skill-content p,
+        .skill-card:hover .skill-content p {
+            color: #e0e0e0;
+        }
+
+        /* --- Updated Styles for Software Pills --- */
+        .tech-pill {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.5rem 1.25rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            font-size: 0.975rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background-color: rgba(255, 255, 255, 0.05);
+            color: var(--text-muted);
+            transition: all 0.3s ease;
+        }
+
+        .tech-pill:hover {
+            transform: translateY(-3px);
+        }
+
+        .pill-photoshop:hover {
+            color: #31A8FF;
+            border-color: #31A8FF;
+            box-shadow: 0 0 15px rgba(49, 168, 255, 0.5);
+        }
+
+        .pill-illustrator:hover {
+            color: #FF9A00;
+            border-color: #FF9A00;
+            box-shadow: 0 0 15px rgba(255, 154, 0, 0.5);
+        }
+
+        .pill-after-effects:hover {
+            color: #9999FF;
+            border-color: #9999FF;
+            box-shadow: 0 0 15px rgba(153, 153, 255, 0.5);
+        }
+
+        .pill-indesign:hover {
+            color: #FF3366;
+            border-color: #FF3366;
+            box-shadow: 0 0 15px rgba(255, 51, 102, 0.5);
+        }
+
+        .pill-lightroom:hover {
+            color: #31A8FF;
+            border-color: #31A8FF;
+            box-shadow: 0 0 15px rgba(49, 168, 255, 0.5);
+        }
+
+        .pill-premiere:hover {
+            color: #9999FF;
+            border-color: #9999FF;
+            box-shadow: 0 0 15px rgba(153, 153, 255, 0.5);
+        }
+
+        .pill-canva:hover {
+            color: #00C4CC;
+            border-color: #00C4CC;
+            box-shadow: 0 0 15px rgba(0, 196, 204, 0.5);
+        }
+
+        .pill-capcut:hover {
+            color: #FFFFFF;
+            border-color: #FFFFFF;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+        }
+
+        .pill-figma:hover {
+            color: #F24E1E;
+            border-color: #F24E1E;
+            box-shadow: 0 0 15px rgba(242, 78, 30, 0.5);
+        }
+
+        .pill-resolve:hover {
+            color: #E63526;
+            border-color: #E63526;
+            box-shadow: 0 0 15px rgba(230, 53, 38, 0.5);
+        }
+
+        /* --- New Project Scroller Styles --- */
+        .project-scroller {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            -ms-overflow-style: none;
+            /* IE and Edge */
+            scrollbar-width: none;
+            /* Firefox */
+        }
+
+        .project-scroller::-webkit-scrollbar {
+            display: none;
+            /* Chrome, Safari and Opera */
+        }
+
+        .project-card {
+            flex: 0 0 auto;
+            width: 80%;
+            /* On mobile, one card takes most of the width */
+            scroll-snap-align: center;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+
+        @media (min-width: 768px) {
+            .project-card {
+                width: 40%;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .project-card {
+                width: 30%;
+            }
+        }
+    </style>
+</head>
+
+<body class="antialiased">
+
+    <div class="animated-bg">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+
+    <!-- Mobile Menu Button -->
+    <button id="mobile-menu-btn" class="p-2 fixed top-4 left-4 z-50 md:hidden bg-gray-800/50 rounded-md">
+        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16"></path>
+        </svg>
+    </button>
+
+    <!-- Main Content -->
+    <main class="relative z-10">
+        <!-- Hero Section -->
+        <section id="home" class="relative min-h-screen flex items-end justify-center p-8 md:p-12 overflow-hidden">
+
+            <header id="sidebar"
+                class="absolute top-0 left-0 w-auto min-w-[68px] z-30 p-4 flex flex-col items-start transform -translate-x-full md:translate-x-0 transition-transform duration-300 ease-in-out">
+                <div>
+                    <a href="#home"
+                        class="text-3xl font-inter font-bold tracking-widest text-white mb-12 h-8 flex items-center justify-center w-full">EM</a>
+                </div>
+                <nav class="flex flex-col items-start space-y-4 text-lg font-poppins">
+                    <a href="#about"
+                        class="nav-link text-gray-300 glow-hover border-2 border-transparent rounded-full w-full">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 flex-shrink-0" fill="none"
+                            viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        <span class="nav-text">About</span>
+                    </a>
+                    <a href="#experience"
+                        class="nav-link text-gray-300 glow-hover border-2 border-transparent rounded-full w-full">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 flex-shrink-0" fill="none"
+                            viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                        </svg>
+                        <span class="nav-text">Experience</span>
+                    </a>
+                    <a href="#skills"
+                        class="nav-link text-gray-300 glow-hover border-2 border-transparent rounded-full w-full">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 flex-shrink-0" fill="none"
+                            viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+                        </svg>
+                        <span class="nav-text">Skills</span>
+                    </a>
+                    <a href="#projects"
+                        class="nav-link text-gray-300 glow-hover border-2 border-transparent rounded-full w-full">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 flex-shrink-0" fill="none"
+                            viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z" />
+                        </svg>
+                        <span class="nav-text">Projects</span>
+                    </a>
+                    <a href="#contact"
+                        class="nav-link text-gray-300 glow-hover border-2 border-transparent rounded-full w-full">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 flex-shrink-0" fill="none"
+                            viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                        </svg>
+                        <span class="nav-text">Hire Me</span>
+                    </a>
+                </nav>
+            </header>
+
+            <div class="absolute inset-0 z-0">
+                <img src="assets/images/esakki-123.png" alt="Background" class="w-full h-full object-cover"
+                    onerror="this.onerror=null;this.src='https://placehold.co/1920x1080/000000/111827?text=Image+Not+Found';">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-transparent"></div>
+            </div>
+
+            <div class="relative z-10 text-center w-full max-w-6xl">
+                <h1
+                    class="font-inter font-black text-6xl md:text-8xl lg:text-9xl leading-none bg-gradient-to-r from-gray-200 to-gray-500 bg-clip-text text-transparent">
+                    ESAKKIMUTHU
+                </h1>
+                <p class="text-2xl md:text-3xl font-semibold text-accent-orange mt-4">Graphic Designer</p>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="container mx-auto px-8 py-24">
+            <div class="reveal-section">
+                <h2
+                    class="text-5xl font-inter font-bold text-center mb-16 bg-gradient-to-r from-gray-200 to-gray-500 bg-clip-text text-transparent">
+                    About Me</h2>
+                <div
+                    class="glassmorphism p-8 md:p-12 grid grid-cols-1 md:grid-cols-5 gap-8 md:gap-12 items-center glow-hover border-2 ">
+                    <!-- Image -->
+                    <div class="md:col-span-2 flex justify-center">
+                        <img src="assets/images/bw-esakki-1.png?text=EM" alt="Esakkimuthu"
+                            class="rounded-full w-full max-w-sm md:max-w-none object-cover aspect-square glow-hover border-2 border-transparent">
+                    </div>
+                    <!-- Text -->
+                    <div class="md:col-span-3 font-poppins">
+                        <h3 class="text-3xl font-bold text-white mb-4">A Passionate Designer Bringing Brands to Life
+                        </h3>
+                        <p class="text-lg text-gray-400 leading-relaxed">
+                                                    With two years of experience, I specialize in bringing brands to life digitally. Highly
+                                                    skilled with Adobe Photoshop and Illustrator, I am a coachable team player, passionate about
+                                                    collaborating on projects to achieve stunning results. My objective is to secure employment
+                                                    with a reputable company where I can utilize my skills and background to the maximum.
+                                                </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section id="experience" class="container mx-auto px-8 py-24">
+            <h2
+                class="text-5xl font-inter font-bold text-center mb-16 reveal-section bg-gradient-to-r from-gray-200 to-gray-500 bg-clip-text text-transparent">
+                Experience</h2>
+
+            <div class="relative max-w-3xl mx-auto pl-10 border-l-2 border-dashed border-orange-500/30 space-y-16">
+                <div class="relative timeline-item reveal-section">
+                    <div class="glassmorphism p-6 glow-hover">
+                        <p class="text-accent-orange font-semibold">Jun 2024 - Present</p>
+                        <h3 class="text-2xl font-bold mt-1">Associate Web Designer</h3>
+                        <p class="text-gray-400">Adaptive Development Pvt Ltd.</p>
+                    </div>
+                </div>
+                <div class="relative timeline-item reveal-section">
+                    <div class="glassmorphism p-6 glow-hover">
+                        <p class="text-accent-orange font-semibold">Mar 2020 - 2024</p>
+                        <h3 class="text-2xl font-bold mt-1">Creative Design Manager</h3>
+                        <p class="text-gray-400">Reality Studio</p>
+                    </div>
+                </div>
+                <div class="relative timeline-item reveal-section">
+                    <div class="glassmorphism p-6 glow-hover">
+                        <p class="text-accent-orange font-semibold">Jan 2021 - Jan 2022</p>
+                        <h3 class="text-2xl font-bold mt-1">Graphic Designer</h3>
+                        <p class="text-gray-400">FX Engg College</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="container mx-auto h-auto px-8 pt-24 pb-12">
+            <h2
+                class="text-5xl font-inter font-bold text-center mb-16 reveal-section bg-gradient-to-r from-gray-200 to-gray-500 bg-clip-text text-transparent">
+                Professional Skills</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                <!-- Skill Card 1 -->
+                <div class="glassmorphism p-6 min-h-2xl text-center reveal-section glow-hover skill-card">
+                    <div class="skill-content">
+                        <h3 class="text-2xl font-bold mb-2">Website Design</h3>
+                        <p class="text-gray-400 font-poppins text-sm mt-1">Crafting intuitive and visually compelling user
+                                                    interfaces that prioritize user experience.</p>
+                    </div>
+                    <div class="skill-image-container">
+                        <img src="https://placehold.co/400x300/1a1a2e/e94560?text=Web+Design" alt="Website Design"
+                            class="skill-image">
+                    </div>
+                </div>
+                <!-- Skill Card 2 -->
+                <div class="glassmorphism p-6 text-center reveal-section glow-hover skill-card">
+                    <div class="skill-content">
+                        <h3 class="text-2xl font-bold mb-2">Wix Studio Design</h3>
+                        <p class="text-gray-400 font-poppins text-sm">Leveraging Wix Studio to build responsive,
+                                                    pixel-perfect websites with advanced animations.</p>
+                    </div>
+                    <div class="skill-image-container">
+                        <img src="https://placehold.co/400x300/16213e/0f3460?text=Wix+Studio" alt="Wix Studio Design"
+                            class="skill-image">
+                    </div>
+                </div>
+                <!-- Skill Card 3 -->
+                <div class="glassmorphism p-6 text-center reveal-section glow-hover skill-card">
+                    <div class="skill-content">
+                        <h3 class="text-2xl font-bold mb-2">Product Design</h3>
+                        <p class="text-gray-400 font-poppins text-sm">Developing cohesive design systems and product
+                                                    aesthetics that align with brand identity.</p>
+                    </div>
+                    <div class="skill-image-container">
+                        <img src="https://placehold.co/400x300/2e2e2e/f97316?text=Product+Design" alt="Product Design"
+                            class="skill-image">
+                    </div>
+                </div>
+                <!-- Skill Card 4 -->
+                <div class="glassmorphism p-6 text-center reveal-section glow-hover skill-card">
+                    <div class="skill-content">
+                        <h3 class="text-2xl font-bold mb-2">Logo Design</h3>
+                        <p class="text-gray-400 font-poppins text-sm">Creating memorable and impactful logos that capture
+                                                    the essence of a brand.</p>
+                    </div>
+                    <div class="skill-image-container">
+                        <img src="https://placehold.co/400x300/000000/ffffff?text=Logo" alt="Logo Design"
+                            class="skill-image">
+                    </div>
+                </div>
+                <!-- Skill Card 5 -->
+                <div class="glassmorphism p-6 text-center reveal-section glow-hover skill-card">
+                    <div class="skill-content">
+                        <h3 class="text-2xl font-bold mb-2">Photography</h3>
+                        <p class="text-gray-400 font-poppins text-sm">Capturing high-quality images that tell a story,
+                                                    specializing in product and lifestyle content.</p>
+                    </div>
+                    <div class="skill-image-container">
+                        <img src="https://placehold.co/400x300/53354a/903749?text=Photography" alt="Photography"
+                            class="skill-image">
+                    </div>
+                </div>
+                <!-- Skill Card 6 -->
+                <div class="glassmorphism p-6 text-center reveal-section glow-hover skill-card">
+                    <div class="skill-content">
+                        <h3 class="text-2xl font-bold mb-2">AI Video Creation</h3>
+                        <p class="text-gray-400 font-poppins text-sm">Utilizing AI tools to produce engaging and dynamic
+                                                    video content for social and promotional use.</p>
+                    </div>
+                    <div class="skill-image-container">
+                        <img src="https://placehold.co/400x300/3a0ca3/4cc9f0?text=AI+Video" alt="AI Video Creation"
+                            class="skill-image">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Software Section -->
+        <section id="software" class="container mx-auto px-8 pt-12 pb-24">
+            <h2
+                class="text-5xl font-inter font-bold text-center mb-16 reveal-section bg-gradient-to-r from-gray-200 to-gray-500 bg-clip-text text-transparent">
+                Software Toolkit</h2>
+            <div class="flex flex-wrap justify-center items-center gap-4 font-poppins reveal-section">
+                <span class="tech-pill pill-photoshop"><img
+                        src="https://img.icons8.com/color/48/000000/adobe-photoshop.png" alt="Photoshop"
+                        class="w-8 h-8 mr-2">Adobe Photoshop</span>
+                <span class="tech-pill pill-illustrator"><img
+                        src="https://img.icons8.com/color/48/000000/adobe-illustrator.png" alt="Illustrator"
+                        class="w-8 h-8 mr-2">Adobe Illustrator</span>
+                <span class="tech-pill pill-after-effects"><img
+                        src="https://img.icons8.com/color/48/000000/adobe-after-effects.png" alt="After Effects"
+                        class="w-8 h-8 mr-2">After Effects</span>
+                <span class="tech-pill pill-indesign"><img
+                        src="https://img.icons8.com/color/48/000000/adobe-indesign.png" alt="InDesign"
+                        class="w-8 h-8 mr-2">InDesign</span>
+                <span class="tech-pill pill-lightroom"><img
+                        src="https://img.icons8.com/color/48/000000/adobe-lightroom.png" alt="Lightroom"
+                        class="w-8 h-8 mr-2">Lightroom</span>
+            </div>
+            <div class="mt-6 flex flex-wrap justify-center items-center gap-4 font-poppins reveal-section">
+                <span class="tech-pill pill-premiere"><img
+                        src="https://img.icons8.com/color/48/000000/adobe-premiere-pro.png" alt="Premiere Pro"
+                        class="w-8 h-8 mr-2">Premiere Pro</span>
+                <span class="tech-pill pill-canva"><img src="https://img.icons8.com/color/48/000000/canva.png"
+                        alt="Canva" class="w-8 h-8 mr-2">Canva</span>
+                <span class="tech-pill pill-capcut"><img src="https://img.icons8.com/color/48/000000/capcut.png"
+                        alt="CapCut" class="w-8 h-8 mr-2">CapCut</span>
+                <span class="tech-pill pill-figma"><img src="https://img.icons8.com/color/48/000000/figma.png"
+                        alt="Figma" class="w-8 h-8 mr-2">Figma</span>
+                <span class="tech-pill pill-resolve"><img
+                        src="https://img.icons8.com/color/48/000000/davinci-resolve.png" alt="DaVinci Resolve"
+                        class="w-8 h-8 mr-2">DaVinci Resolve</span>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="container mx-auto px-8 py-24 overflow-hidden">
+            <div class="flex justify-between items-center mb-8 reveal-section">
+                <h2
+                    class="text-5xl font-inter font-bold bg-gradient-to-r from-gray-200 to-gray-500 bg-clip-text text-transparent">
+                    My Works</h2>
+                <div class="flex space-x-4">
+                    <button id="project-scroller-prev"
+                        class="bg-white/10 p-2 rounded-full backdrop-blur-sm hover:bg-white/20 transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none"
+                            viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                        </svg>
+                    </button>
+                    <button id="project-scroller-next"
+                        class="bg-white/10 p-2 rounded-full backdrop-blur-sm hover:bg-white/20 transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none"
+                            viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <div id="project-scroller" class="project-scroller -mx-4 px-4 reveal-section">
+                <!-- Project 1 -->
+                <a href="#" class="project-card p-4 project-link" data-title="Brand Identity"
+                    data-description="A complete branding package for a tech startup. This project involved creating a unique visual identity, including logo, color palette, and typography, to establish a strong market presence."
+                    data-img="https://placehold.co/800x600/0a0a14/F97316?text=Project+One">
+                    <div class="glassmorphism p-6 glow-hover h-full rounded-3xl">
+                        <img src="https://placehold.co/600x400/0a0a14/F97316?text=Project+One" alt="Project One"
+                            class="rounded-lg mb-4">
+                        <h3 class="text-2xl font-bold">Brand Identity</h3>
+                        <p class="text-gray-400">A complete branding package for a tech startup.</p>
+                    </div>
+                </a>
+                <!-- Project 2 -->
+                <a href="#" class="project-card p-4 project-link" data-title="Packaging Design"
+                    data-description="Creative packaging design for a new product line. The goal was to create an unboxing experience that is both memorable and reflective of the product's premium quality."
+                    data-img="https://placehold.co/800x600/0a0a14/F97316?text=Project+Two">
+                    <div class="glassmorphism p-6 glow-hover h-full rounded-3xl">
+                        <img src="https://placehold.co/600x400/0a0a14/F97316?text=Project+Two" alt="Project Two"
+                            class="rounded-lg mb-4">
+                        <h3 class="text-2xl font-bold">Packaging Design</h3>
+                        <p class="text-gray-400">Creative packaging design for a new product line.</p>
+                    </div>
+                </a>
+                <!-- Project 3 -->
+                <a href="#" class="project-card p-4 project-link" data-title="Web Design"
+                    data-description="A modern and responsive website for a local business, focusing on a clean user interface and seamless user experience to drive customer engagement and conversions."
+                    data-img="https://placehold.co/800x600/0a0a14/F97316?text=Project+Three">
+                    <div class="glassmorphism p-6 glow-hover h-full rounded-3xl">
+                        <img src="https://placehold.co/600x400/0a0a14/F97316?text=Project+Three" alt="Project Three"
+                            class="rounded-lg mb-4">
+                        <h3 class="text-2xl font-bold">Web Design</h3>
+                        <p class="text-gray-400">A modern and responsive website for a local business.</p>
+                    </div>
+                </a>
+                <!-- Project 4 -->
+                <a href="#" class="project-card p-4 project-link" data-title="Video Works"
+                    data-description="Promotional videos and motion graphics created to enhance brand storytelling. This includes editing, color grading, and adding dynamic effects to create compelling visual narratives."
+                    data-img="https://placehold.co/800x600/0a0a14/F97316?text=Video+Works">
+                    <div class="glassmorphism p-6 glow-hover h-full rounded-3xl">
+                        <img src="https://placehold.co/600x400/0a0a14/F97316?text=Video+Works" alt="Video Works"
+                            class="rounded-lg mb-4">
+                        <h3 class="text-2xl font-bold">Video Works</h3>
+                        <p class="text-gray-400">Promotional videos and motion graphics.</p>
+                    </div>
+                </a>
+                <!-- Project 5 -->
+                <a href="#" class="project-card p-4 project-link" data-title="AI Creations"
+                    data-description="Exploring generative art and AI-driven design concepts to push the boundaries of creativity. This collection showcases unique visuals generated through advanced AI models."
+                    data-img="https://placehold.co/800x600/0a0a14/F97316?text=AI+Creations">
+                    <div class="glassmorphism p-6 glow-hover h-full rounded-3xl">
+                        <img src="https://placehold.co/600x400/0a0a14/F97316?text=AI+Creations" alt="AI Creations"
+                            class="rounded-lg mb-4">
+                        <h3 class="text-2xl font-bold">AI Creations</h3>
+                        <p class="text-gray-400">Exploring generative art and AI-driven design concepts.</p>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section id="testimonials" class="container mx-auto px-8 py-24">
+            <h2
+                class="text-5xl font-inter font-bold text-center mb-4 reveal-section bg-gradient-to-r from-gray-200 to-gray-500 bg-clip-text text-transparent">
+                Trusted by Brands, Loved by Clients</h2>
+            <div class="max-w-4xl mx-auto text-center reveal-section">
+                <p class="text-lg text-gray-400 mb-12">Great design goes beyond aesthetics—it creates impact. Hear from
+                                    clients who have experienced the power of thoughtful branding and design firsthand.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="glassmorphism p-8 reveal-section glow-hover">
+                    <div class="flex items-center mb-4">
+                        <img src="https://placehold.co/40x40/000000/ffffff?text=A" alt="Client 1"
+                            class="w-10 h-10 rounded-full mr-4">
+                        <div>
+                            <p class="font-bold">Zita Bernard</p>
+                            <p class="text-sm text-muted">Founder & CEO</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-400">"Esakki transformed our brand identity with a fresh modern look that truly
+                                            resonates with our audience."</p>
+                </div>
+                <div class="glassmorphism p-8 reveal-section glow-hover">
+                    <div class="flex items-center mb-4">
+                        <img src="https://placehold.co/40x40/000000/ffffff?text=B" alt="Client 2"
+                            class="w-10 h-10 rounded-full mr-4">
+                        <div>
+                            <p class="font-bold">David Miller</p>
+                            <p class="text-sm text-muted">Lead Software Engineer</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-400">"From concept to execution, Esakki's attention to detail and creativity
+                                            exceeded our expectations."</p>
+                </div>
+                <div class="glassmorphism p-8 reveal-section glow-hover">
+                    <div class="flex items-center mb-4">
+                        <img src="https://placehold.co/40x40/000000/ffffff?text=C" alt="Client 3"
+                            class="w-10 h-10 rounded-full mr-4">
+                        <div>
+                            <p class="font-bold">Zita Bernard</p>
+                            <p class="text-sm text-muted">Director of Sales</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-400">"Our website is now a sleek and intuitive thanks to Esakki's expertise in
+                                            digital design."</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Freelance Section -->
+        <section id="freelance" class="container mx-auto px-8 py-24">
+            <div class="glassmorphism p-8 md:p-16 text-center reveal-section glow-hover">
+                <h2
+                    class="text-5xl md:text-6xl font-inter font-bold mb-4 bg-gradient-to-r from-gray-200 to-gray-500 bg-clip-text text-transparent">
+                    Available for Freelance Work</h2>
+                <p class="text-lg text-gray-400 mb-8 max-w-2xl mx-auto">Let's turn your creative ideas into reality. I
+                                    offer a range of design services to elevate your brand.</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-4xl mx-auto mb-10">
+                    <div class="glassmorphism p-4 rounded-lg border-orange-500/30">Brand Identity & Logos</div>
+                    <div class="glassmorphism p-4 rounded-lg border-orange-500/30">Product Packaging</div>
+                    <div class="glassmorphism p-4 rounded-lg border-orange-500/30">Website & UI/UX Design</div>
+                </div>
+                <a href="#contact"
+                    class="bg-accent-orange text-white px-10 py-3 rounded-full font-semibold text-lg hover:bg-opacity-80 transition-all duration-300 glow-hover border-2 border-transparent">
+                    Discuss a Project
+                </a>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="container mx-auto px-8 py-24">
+            <div class="glassmorphism p-8 md:p-16 text-center reveal-section glow-hover border-2 border-transparent">
+                <h2
+                    class="text-5xl md:text-7xl font-inter font-bold mb-4 bg-gradient-to-r from-gray-200 to-gray-500 bg-clip-text text-transparent">
+                    Let's Create Together</h2>
+                <p class="text-lg text-gray-400 mb-8">Ready to bring your ideas to life? Reach out.</p>
+                <div class="flex justify-center items-center flex-wrap gap-8 text-lg">
+                    <a href="mailto:zackiidesigner08@gmail.com"
+                        class="font-semibold hover:text-orange-400 w-auto ">zackiidesigner08@gmail.com</a>
+                    <a href="tel:+918056300730" class="font-semibold hover:text-orange-400 w-auto">+91
+                        80563 00730</a>
+                </div>
+            </div>
+        </section>
+    </main>
+    <section id="chat-component" class="container mx-auto px-4 sm:px-8 py-12 sm:py-24">
+      <div class="glassmorphism p-6 md:p-12">
+        <h2 class="text-4xl md:text-6xl font-inter text-center font-bold mb-4 bg-gradient-to-r from-gray-200 to-gray-500 bg-clip-text text-transparent">
+          Grab My CV
+        </h2>
+        <p class="text-base md:text-lg text-center text-gray-400 mb-12">Want to Hire Me? Start Here.</p>
+    
+        <!-- Chat Container -->
+        <div class="max-w-2xl mx-auto space-y-8">
+            <!-- First Chat Bubble (Alex) -->
+            <div class="flex justify-start items-start gap-2.5">
+              <!-- Avatar -->
+              <img class="w-10 h-10 rounded-full" src="https://placehold.co/40x40/60A5FA/FFFFFF?text=A" alt="Alex Avatar" />
+        
+              <!-- Chat Bubble Content -->
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center space-x-2 rtl:space-x-reverse">
+                  <span class="text-sm font-semibold text-white">Alex</span>
+                  <span class="text-xs font-normal text-gray-400">11:46 AM</span>
+                </div>
+        
+                <div class="flex flex-col w-full max-w-xs sm:max-w-sm leading-1.5 p-4 border-gray-700 bg-gray-900 rounded-e-xl rounded-es-xl">
+                  <div class="flex items-center bg-gray-800 rounded-xl p-3">
+                    <div class="me-3">
+                      <span class="flex items-center gap-2 text-sm font-medium text-white pb-2">
+                        <!-- Document Icon -->
+                        <svg fill="none" aria-hidden="true" class="w-5 h-5 shrink-0" viewBox="0 0 20 21">
+                          <g clip-path="url(#clip0_3173_1381)">
+                            <path fill="#E2E5E7" d="M5.024.5c-.688 0-1.25.563-1.25 1.25v17.5c0 .688.562 1.25 1.25 1.25h12.5c.687 0 1.25-.563 1.25-1.25V5.5l-5-5h-8.75z" />
+                            <path fill="#B0B7BD" d="M15.024 5.5h3.75l-5-5v3.75c0 .688.562 1.25 1.25 1.25z" />
+                            <path fill="#CAD1D8" d="M18.774 9.25l-3.75-3.75h3.75v3.75z" />
+                            <path fill="#F15642" d="M16.274 16.75a.627.627 0 01-.625.625H1.899a.627.627 0 01-.625-.625V10.5c0-.344.281-.625.625-.625h13.75c.344 0 .625.281.625.625v6.25z" />
+                            <path fill="#fff" d="M3.998 12.342c0-.165.13-.345.34-.345h1.154c.65 0 1.235.435 1.235 1.269 0 .79-.585 1.23-1.235 1.23h-.834v.66c0 .22-.14.344-.32.344a.337.337 0 01-.34-.344v-2.814zm.66.284v1.245h.834c.335 0 .6-.295.6-.605 0-.35-.265-.64-.6-.64h-.834zM7.706 15.5c-.165 0-.345-.09-.345-.31v-2.838c0-.18.18-.31.345-.31H8.85c2.284 0 2.234 3.458.045 3.458h-1.19zm.315-2.848v2.239h.83c1.349 0 1.409-2.24 0-2.24h-.83zM11.894 13.486h1.274c.18 0 .36.18.36.355 0 .165-.18.3-.36.3h-1.274v1.049c0 .175-.124.31-.3.31-.22 0-.354-.135-.354-.31v-2.839c0-.18.135-.31.355-.31h1.754c.22 0 .35.13.35.31 0 .16-.13.34-.35.34h-1.455v.795z" />
+                            <path fill="#CAD1D8" d="M15.649 17.375H3.774V18h11.875a.627.627 0 00.625-.625v-.625a.627.627 0 01-.625.625z" />
+                          </g>
+                          <defs>
+                            <clipPath id="clip0_3173_1381">
+                              <path fill="#fff" d="M0 0h20v20H0z" transform="translate(0 .5)" />
+                            </clipPath>
+                          </defs>
+                        </svg>
+                        Resume - UX/UI Designer
+                      </span>
+                      <span class="flex text-xs font-normal text-gray-400 gap-2">
+                        1 Page
+                        <svg xmlns="http://www.w3.org/2000/svg" class="self-center" width="3" height="4" viewBox="0 0 3 4" fill="none">
+                          <circle cx="1.5" cy="2" r="1.5" fill="#6B7280" />
+                        </svg>
+                        450 KB
+                        <svg xmlns="http://www.w3.org/2000/svg" class="self-center" width="3" height="4" viewBox="0 0 3 4" fill="none">
+                          <circle cx="1.5" cy="2" r="1.5" fill="#6B7280" />
+                        </svg>
+                        PDF
+                      </span>
+                    </div>
+                    <!-- Download Button -->
+                    <div class="inline-flex self-center items-center">
+                      <a href="assets/resume.pdf" download class="inline-flex items-center p-2 text-sm font-medium text-center text-white bg-gray-700 rounded-lg hover:bg-gray-600 focus:ring-4 focus:outline-none focus:ring-gray-500">
+                        <svg class="w-4 h-4 text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20">
+                          <path d="M14.707 7.793a1 1 0 0 0-1.414 0L11 10.086V1.5a1 1 0 0 0-2 0v8.586L6.707 7.793a1 1 0 1 0-1.414 1.414l4 4a1 1 0 0 0 1.416 0l4-4a1 1 0 0 0-.002-1.414Z" />
+                          <path d="M18 12h-2.55l-2.975 2.975a3.5 3.5 0 0 1-4.95 0L4.55 12H2a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2Zm-3 5a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z" />
+                        </svg>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+        
+                <span class="text-xs font-normal text-gray-500">Delivered</span>
+              </div>
+            </div>
+
+            <!-- Second Chat Bubble (Alex) -->
+            <div class="flex justify-start items-start gap-2.5">
+                <!-- Avatar -->
+                <img class="w-10 h-10 rounded-full" src="https://placehold.co/40x40/60A5FA/FFFFFF?text=A" alt="Alex Avatar" />
+                <!-- Chat Bubble Content -->
+                <div class="flex flex-col gap-1">
+                  <div class="flex items-center space-x-2 rtl:space-x-reverse">
+                    <span class="text-sm font-semibold text-white">Alex</span>
+                    <span class="text-xs font-normal text-gray-400">11:47 AM</span>
+                  </div>
+          
+                  <div class="flex flex-col leading-1.5 p-4 border-gray-700 bg-gray-900 rounded-e-xl rounded-es-xl">
+                    <p class="text-sm font-normal text-white">Please review my resume</p>
+                  </div>
+          
+                  <span class="text-xs font-normal text-gray-500">Delivered</span>
+                </div>
+            </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 mt-16 border-t border-black/20">
+        <div class="container mx-auto px-8 text-center text-gray-400">
+            <div class="flex justify-center space-x-6 mb-4">
+                <a href="https://www.linkedin.com/in/osakkidesigner" target="_blank" rel="noopener noreferrer"
+                    class="hover:text-accent-orange transition-colors">
+                    <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path
+                            d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+                    </svg>
+                </a>
+                <a href="https://www.behance.net/esakkimarach" target="_blank" rel="noopener noreferrer"
+                    class="hover:text-accent-orange transition-colors">
+                    <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path
+                            d="M22 6h-5v-1c0-1.104-.896-2-2-2h-6c-1.104 0-2 .896-2 2v1h-5c-1.104 0-2 .896-2 2v13c0 1.104.896 2 2 2h18c1.104 0 2-.896 2-2v-13c0-1.104-.896-2-2-2zm-12-1c0-.552.448-1 1-1h6c.552 0 1 .448 1 1v1h-8v-1zm11 15c0 .552-.448 1-1 1h-18c-.552 0-1-.448-1-1v-11h20v11zm-15-2h10v-1h-10v1zm0-3h10v-1h-10v1zm0-3h10v-1h-10v1z" />
+                    </svg>
+                </a>
+                <a href="#" target="_blank" rel="noopener noreferrer"
+                    class="hover:text-accent-orange transition-colors">
+                    <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path
+                            d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.689-.073-4.948-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.162 6.162 6.162 6.162-2.759 6.162-6.162-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4s1.791-4 4-4 4 1.79 4 4-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44 1.441-.645 1.441-1.44-.645-1.44-1.441-1.44z" />
+                    </svg>
+                </a>
+                <a href="#" target="_blank" rel="noopener noreferrer"
+                    class="hover:text-accent-orange transition-colors">
+                    <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path
+                            d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z" />
+                    </svg>
+                </a>
+            </div>
+            <p>&copy; 2025 Esakkimuthu. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Project Detail Modal -->
+    <div id="project-detail-modal"
+        class="fixed inset-0 bg-black/80 backdrop-blur-lg z-50 flex items-center justify-center p-4 hidden transition-opacity duration-300">
+        <div class="glassmorphism w-full max-w-4xl max-h-[90vh] overflow-y-auto p-8 rounded-2xl relative">
+            <button id="close-modal-btn"
+                class="absolute top-4 right-4 text-white hover:text-accent-orange transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+            <img id="modal-img" src="" alt="Project Image"
+                class="w-full h-auto max-h-96 object-contain rounded-lg mb-6">
+            <h3 id="modal-title" class="text-4xl font-bold mb-4"></h3>
+            <p id="modal-description" class="text-gray-400 font-poppins"></p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
