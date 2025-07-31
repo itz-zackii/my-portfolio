@@ -1,109 +1,172 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Project Details</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         /* Custom styles for animations and glassmorphism */
         body {
             font-family: 'Inter', sans-serif;
         }
 
-        /* Animation for fade-in-up effect */
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .fade-in-up {
-            animation: fadeInUp 0.8s ease-out forwards;
-        }
-
-        /* Assigning delays for staggered animation */
-        #project-title { animation-delay: 0.2s; }
-        #project-image { animation-delay: 0.4s; }
-        #project-description { animation-delay: 0.6s; }
-
         /* Glassmorphism effect class */
         .glassmorphism {
-            background: rgba(255, 255, 255, 0.05); /* Semi-transparent white */
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px); /* For Safari */
+            background: rgba(31, 41, 55, 0.5); /* bg-gray-800 with opacity */
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px); /* For Safari */
             border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: box-shadow 0.3s ease-in-out, opacity 0.8s ease-out; /* Smooth transitions */
+        }
+
+        /* Glow on hover effect */
+        .glassmorphism:hover {
+            box-shadow: 0 0 30px 5px rgba(249, 115, 22, 0.4); /* orange-500 glow */
+        }
+
+        /* Animation for fade-in effect */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.8s ease-out forwards;
         }
     </style>
 </head>
-<body class="bg-gray-900 text-white antialiased">
+<body class="bg-black text-gray-50 antialiased">
 
-    <!-- Background Gradient -->
-    <div class="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-gray-900 via-gray-900 to-black -z-10"></div>
+    <!-- Main Content -->
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
 
-    <div class="min-h-screen flex flex-col items-center justify-center p-4">
-
-        <!-- Back Button -->
-        <div class="w-full max-w-4xl mb-4">
-            <a href="index.html" class="inline-flex items-center text-blue-400 hover:text-blue-300 transition-colors duration-300 group">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2 transition-transform duration-300 group-hover:-translate-x-1" viewBox="0 0 20 20" fill="currentColor">
-                    <path fill-rule="evenodd" d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z" clip-rule="evenodd" />
+        <!-- Back Navigation -->
+        <div class="mb-8">
+            <a href="index.html" class="inline-flex items-center text-gray-300 hover:text-white group transition-colors duration-300">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2 transform group-hover:-translate-x-1 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
                 </svg>
-                Back to Home
+                Back to Portfolio
             </a>
         </div>
 
-        <!-- Project Container -->
-        <div id="project-container" class="w-full max-w-4xl p-8 md:p-12 space-y-8 rounded-2xl shadow-2xl glassmorphism">
-            <!-- Title -->
-            <h1 id="project-title" class="text-4xl md:text-5xl font-black text-center opacity-0"></h1>
-            
-            <!-- Image -->
-            <img id="project-image" class="w-full h-auto max-h-[500px] object-cover rounded-xl shadow-lg opacity-0 transition-transform duration-500 hover:scale-105" />
-            
-            <!-- Description -->
-            <p id="project-description" class="text-gray-300 text-lg md:text-xl leading-relaxed text-center opacity-0"></p>
+        <div id="project-details-wrapper" class="glassmorphism rounded-2xl p-6 md:p-10 opacity-0">
+            <!-- Project Header -->
+            <header class="mb-8">
+                <h1 id="project-title" class="text-4xl md:text-5xl font-extrabold text-white mb-2"></h1>
+                <p id="project-subtitle" class="text-lg text-gray-400"></p>
+            </header>
+
+            <!-- Main Project Image -->
+            <div class="mb-10">
+                <img id="project-image" src="" alt="Main project image" class="w-full h-auto object-cover rounded-xl shadow-2xl">
+            </div>
+
+            <!-- Project Details Section -->
+            <section class="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-12">
+                <!-- Left Column: Description -->
+                <div class="lg:col-span-2">
+                    <h2 class="text-2xl font-bold text-white mb-4">About The Project</h2>
+                    <div id="project-about" class="prose prose-invert max-w-none text-gray-300 space-y-4"></div>
+                    
+                    <h3 class="text-xl font-semibold text-white mt-6 mb-4">Key Challenges</h3>
+                    <ul id="project-challenges" class="list-disc list-inside text-gray-300 space-y-2"></ul>
+                </div>
+
+                <!-- Right Column: Meta Info -->
+                <aside>
+                    <div class="bg-black/20 p-6 rounded-xl">
+                        <h3 class="text-xl font-bold text-white mb-4">Project Info</h3>
+                        <ul id="project-info-list" class="space-y-4 text-gray-300">
+                            <!-- Populated by JS -->
+                        </ul>
+                    </div>
+                </aside>
+            </section>
+
+            <!-- Image Gallery -->
+            <section id="gallery-section" class="mt-12 hidden">
+                <h2 class="text-2xl font-bold text-white mb-6">Image Gallery</h2>
+                <div id="project-gallery" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                    <!-- Populated by JS -->
+                </div>
+            </section>
         </div>
+        
+        <!-- Fallback for Not Found -->
+        <div id="project-not-found" class="text-center py-16 hidden">
+             <h1 class="text-4xl font-bold text-white">Project Not Found</h1>
+             <p class="text-gray-400 mt-4">Sorry, we couldn't find the project you're looking for.</p>
+        </div>
+
     </div>
 
     <script>
-        // Project Data (using your original data structure)
+        // Enhanced Project Data
         const projects = {
             "brand-identity": {
                 title: "Brand Identity",
-                description: "We craft unique and memorable brand identities that speak to the very essence of a business, ensuring a lasting impression.",
-                img: "https://placehold.co/1200x600/1a202c/ffffff?text=Brand+Identity"
+                subtitle: "Crafting unique brand identities that speak the essence of the business.",
+                img: "https://placehold.co/1200x600/000000/ffffff?text=Brand+Identity",
+                about: `<p>This project involved a comprehensive rebranding initiative aimed at modernizing the company's image and better reflecting its core values of innovation and user-centric design. We started with an in-depth analysis of the existing brand, market positioning, and competitor landscape.</p><p>Our team developed a new visual language, including a new logo, color palette, and typography system. The goal was to create a cohesive and memorable brand experience across all touchpoints.</p>`,
+                challenges: [
+                    "Ensuring the new brand resonated with customers.",
+                    "Managing a phased rollout across markets.",
+                    "Developing a flexible and scalable design system."
+                ],
+                client: "Innovate Corp",
+                role: "Lead Designer",
+                date: "June 2024",
+                website: "#",
+                gallery: [
+                    "https://placehold.co/600x400/000000/FFFFFF?text=Logo+Concepts",
+                    "https://placehold.co/600x400/000000/FFFFFF?text=Color+Palette",
+                    "https://placehold.co/600x400/000000/FFFFFF?text=Typography"
+                ]
             },
             "ui-design": {
                 title: "UI Design",
-                description: "We design clean, intuitive, and responsive user interfaces for digital products that prioritize user experience and accessibility.",
-                img: "https://placehold.co/1200x600/1a202c/ffffff?text=UI+Design"
-            },
-            "poster-design": {
-                title: "Poster Design",
-                description: "Our team creates visually engaging and impactful posters for events, marketing campaigns, and social media promotions.",
-                img: "https://placehold.co/1200x600/1a202c/ffffff?text=Poster+Design"
-            },
-            "social-media": {
-                title: "Social Media Designs",
-                description: "We craft eye-catching and shareable visuals for various social platforms to boost engagement, reach, and brand consistency.",
-                img: "https://placehold.co/1200x600/1a202c/ffffff?text=Social+Media"
+                subtitle: "Designing clean, responsive user interfaces for digital products.",
+                img: "https://placehold.co/1200x600/000000/ffffff?text=UI+Design",
+                about: `<p>We designed a clean, intuitive, and responsive user interface for a new fintech mobile application. The focus was on creating a seamless user journey, from onboarding to daily transaction management, ensuring accessibility and a delightful user experience.</p>`,
+                challenges: [
+                    "Simplifying complex financial data into easy-to-understand visuals.",
+                    "Ensuring WCAG 2.1 AA accessibility compliance.",
+                    "Creating a consistent design across both iOS and Android platforms."
+                ],
+                client: "Fintech Solutions",
+                role: "UI/UX Designer",
+                date: "May 2024",
+                website: "#",
+                gallery: [
+                    "https://placehold.co/600x400/000000/FFFFFF?text=Dashboard",
+                    "https://placehold.co/600x400/000000/FFFFFF?text=Transactions",
+                    "https://placehold.co/600x400/000000/FFFFFF?text=User+Profile"
+                ]
             },
             "website-design": {
                 title: "Website Design",
-                description: "We design and develop user-friendly, aesthetically pleasing, and responsive websites tailored to our clients' unique goals.",
-                img: "https://placehold.co/1200x600/1a202c/ffffff?text=Website+Design"
+                subtitle: "Designing and developing user-friendly, responsive websites.",
+                img: "https://placehold.co/1200x600/000000/ffffff?text=Website+Design",
+                about: `<p>A complete redesign and development of a corporate website for a leading marketing agency. The new site features a modern design, improved navigation, and a robust content management system to showcase their portfolio and services effectively.</p>`,
+                challenges: [
+                    "Migrating a large amount of content from the old website.",
+                    "Integrating with third-party APIs for analytics and CRM.",
+                    "Optimizing for fast load times and Core Web Vitals."
+                ],
+                client: "Marketing Pro",
+                role: "Full-Stack Developer",
+                date: "April 2024",
+                website: "#",
+                gallery: [] // No gallery for this one
             }
+            // Add other projects here...
         };
 
         // Function to display project details
@@ -112,28 +175,70 @@
             const id = params.get("id");
             const project = projects[id];
 
-            const titleEl = document.getElementById("project-title");
-            const descEl = document.getElementById("project-description");
-            const imgEl = document.getElementById("project-image");
-            const containerEl = document.getElementById("project-container");
+            const wrapperEl = document.getElementById("project-details-wrapper");
+            const notFoundEl = document.getElementById("project-not-found");
 
             if (project) {
-                titleEl.textContent = project.title;
-                descEl.textContent = project.description;
-                imgEl.src = project.img;
-                imgEl.alt = project.title; // Add alt text for accessibility
-                
-                // Add animation classes
-                titleEl.classList.add('fade-in-up');
-                descEl.classList.add('fade-in-up');
-                imgEl.classList.add('fade-in-up');
+                // Show the main container
+                wrapperEl.classList.add('fade-in');
+
+                // Populate Header
+                document.getElementById("project-title").textContent = project.title;
+                document.getElementById("project-subtitle").textContent = project.subtitle;
+                document.getElementById("project-image").src = project.img;
+                document.getElementById("project-image").alt = project.title;
+
+                // Populate About and Challenges
+                document.getElementById("project-about").innerHTML = project.about;
+                const challengesList = document.getElementById("project-challenges");
+                challengesList.innerHTML = ''; // Clear existing
+                project.challenges.forEach(item => {
+                    const li = document.createElement('li');
+                    li.textContent = item;
+                    challengesList.appendChild(li);
+                });
+
+                // Populate Project Info
+                const infoList = document.getElementById("project-info-list");
+                infoList.innerHTML = ''; // Clear existing
+                const infoItems = {
+                    Client: project.client,
+                    Role: project.role,
+                    Date: project.date,
+                    Website: `<a href="${project.website}" target="_blank" class="text-blue-400 hover:underline">View Live Site</a>`
+                };
+                for (const [key, value] of Object.entries(infoItems)) {
+                    const li = document.createElement('li');
+                    li.classList.add('flex', 'items-start');
+                    li.innerHTML = `<strong class="w-24 flex-shrink-0 font-semibold text-gray-200">${key}:</strong><span class="flex-1">${value}</span>`;
+                    infoList.appendChild(li);
+                }
+
+                // Populate Gallery
+                const gallerySection = document.getElementById("gallery-section");
+                const galleryContainer = document.getElementById("project-gallery");
+                galleryContainer.innerHTML = ''; // Clear existing
+                if (project.gallery && project.gallery.length > 0) {
+                    gallerySection.classList.remove('hidden');
+                    project.gallery.forEach(imgUrl => {
+                        const div = document.createElement('div');
+                        div.classList.add('group', 'relative');
+                        div.innerHTML = `
+                            <img src="${imgUrl}" 
+                                 alt="Gallery image" 
+                                 class="w-full h-full object-cover rounded-lg transform group-hover:scale-105 transition-transform duration-300">
+                        `;
+                        galleryContainer.appendChild(div);
+                    });
+                } else {
+                    gallerySection.classList.add('hidden');
+                }
 
             } else {
-                titleEl.textContent = "Project Not Found";
-                descEl.textContent = "Sorry, we couldn't find the project you're looking for. Please go back and try again.";
-                imgEl.style.display = 'none'; // Hide the image element if no project
-                titleEl.classList.add('fade-in-up');
-                descEl.classList.add('fade-in-up');
+                // Show 'Not Found' message
+                wrapperEl.classList.add('hidden');
+                notFoundEl.classList.remove('hidden');
+                notFoundEl.classList.add('fade-in');
             }
         }
 
