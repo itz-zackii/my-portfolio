@@ -15,7 +15,7 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Poppins:wght@400;600;700&display=swap"
         rel="stylesheet">
-
+    
     <style>
         :root {
             --bg-dark: #000000;
@@ -687,9 +687,7 @@
             </div>
             <div id="project-scroller" class="project-scroller -mx-4 px-4 reveal-section">
                 <!-- Project 1 -->
-                <a href="#" class="project-card p-4 project-link" data-title="Brand Identity"
-                    data-description="A complete branding package for a tech startup. This project involved creating a unique visual identity, including logo, color palette, and typography, to establish a strong market presence."
-                    data-img="https://placehold.co/800x600/0a0a14/F97316?text=Project+One">
+                <a href="projects.html?id=brand-identity" class="project-card p-4">
                     <div class="glassmorphism p-6 glow-hover h-full rounded-3xl">
                         <img src="https://placehold.co/600x400/0a0a14/F97316?text=Project+One" alt="Project One"
                             class="rounded-lg mb-4">
@@ -698,9 +696,7 @@
                     </div>
                 </a>
                 <!-- Project 2 -->
-                <a href="#" class="project-card p-4 project-link" data-title="Packaging Design"
-                    data-description="Creative packaging design for a new product line. The goal was to create an unboxing experience that is both memorable and reflective of the product's premium quality."
-                    data-img="https://placehold.co/800x600/0a0a14/F97316?text=Project+Two">
+                <a href="projects.html?id=packaging-design" class="project-card p-4">
                     <div class="glassmorphism p-6 glow-hover h-full rounded-3xl">
                         <img src="https://placehold.co/600x400/0a0a14/F97316?text=Project+Two" alt="Project Two"
                             class="rounded-lg mb-4">
@@ -709,9 +705,7 @@
                     </div>
                 </a>
                 <!-- Project 3 -->
-                <a href="#" class="project-card p-4 project-link" data-title="Web Design"
-                    data-description="A modern and responsive website for a local business, focusing on a clean user interface and seamless user experience to drive customer engagement and conversions."
-                    data-img="https://placehold.co/800x600/0a0a14/F97316?text=Project+Three">
+                <a href="projects.html?id=web-design" class="project-card p-4">
                     <div class="glassmorphism p-6 glow-hover h-full rounded-3xl">
                         <img src="https://placehold.co/600x400/0a0a14/F97316?text=Project+Three" alt="Project Three"
                             class="rounded-lg mb-4">
@@ -720,9 +714,7 @@
                     </div>
                 </a>
                 <!-- Project 4 -->
-                <a href="#" class="project-card p-4 project-link" data-title="Video Works"
-                    data-description="Promotional videos and motion graphics created to enhance brand storytelling. This includes editing, color grading, and adding dynamic effects to create compelling visual narratives."
-                    data-img="https://placehold.co/800x600/0a0a14/F97316?text=Video+Works">
+                <a href="projects.html?id=video-works" class="project-card p-4">
                     <div class="glassmorphism p-6 glow-hover h-full rounded-3xl">
                         <img src="https://placehold.co/600x400/0a0a14/F97316?text=Video+Works" alt="Video Works"
                             class="rounded-lg mb-4">
@@ -731,9 +723,7 @@
                     </div>
                 </a>
                 <!-- Project 5 -->
-                <a href="#" class="project-card p-4 project-link" data-title="AI Creations"
-                    data-description="Exploring generative art and AI-driven design concepts to push the boundaries of creativity. This collection showcases unique visuals generated through advanced AI models."
-                    data-img="https://placehold.co/800x600/0a0a14/F97316?text=AI+Creations">
+                <a href="projects.html?id=ai-creations" class="project-card p-4">
                     <div class="glassmorphism p-6 glow-hover h-full rounded-3xl">
                         <img src="https://placehold.co/600x400/0a0a14/F97316?text=AI+Creations" alt="AI Creations"
                             class="rounded-lg mb-4">
@@ -976,24 +966,7 @@
         </div>
     </footer>
 
-    <!-- Project Detail Modal -->
-    <div id="project-detail-modal"
-        class="fixed inset-0 bg-black/80 backdrop-blur-lg z-50 flex items-center justify-center p-4 hidden transition-opacity duration-300">
-        <div class="glassmorphism w-full max-w-4xl max-h-[90vh] overflow-y-auto p-8 rounded-2xl relative">
-            <button id="close-modal-btn"
-                class="absolute top-4 right-4 text-white hover:text-accent-orange transition-colors">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24"
-                    stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-                </svg>
-            </button>
-            <img id="modal-img" src="" alt="Project Image"
-                class="w-full h-auto max-h-96 object-contain rounded-lg mb-6">
-            <h3 id="modal-title" class="text-4xl font-bold mb-4"></h3>
-            <p id="modal-description" class="text-gray-400 font-poppins"></p>
-        </div>
-    </div>
-
+    <!-- Link to the external JavaScript file -->
     <script src="script.js"></script>
 
 </body>
